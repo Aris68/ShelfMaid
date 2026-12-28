@@ -8,7 +8,13 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # A job cannot ask for "any Mac", so the same build is queued on every free
+    # type. They do the same work: use the files from whichever finishes first.
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, macos-15, macos-26-intel, macos-15-intel]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +55,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ShelfMaid-iOS
+          name: ShelfMaid-iOS-${{ matrix.mac }}
           path: dist/
           if-no-files-found: error
