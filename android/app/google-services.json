@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "627820799760",
+    "firebase_url": "https://shelfmaid-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "shelfmaid",
+    "storage_bucket": "shelfmaid.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:627820799760:android:d6d38055c5854da6d5e795",
+        "android_client_info": {
+          "package_name": "com.example.shelf_maid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlZO23qTedTUdx92rX8283Tro3fhhqoHE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

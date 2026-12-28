@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// Paste this file in the Firebase console: Firestore Database > Rules > Publish.
+// The owner of the project sees everything in the console, whatever the rules say.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMe(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function userDoc(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function usernameDoc(name) {
+      return /databases/$(database)/documents/usernames/$(name);
+    }
+
+    // Signing in starts with a username, so one username can be looked up
+    // without an account. Nobody can list them all.
+    match /usernames/{name} {
+      allow get: if true;
+      allow create: if isMe(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid', 'email'])
+        && request.resource.data.email == request.auth.token.email
+        && getAfter(userDoc(request.auth.uid)).data.usernameLower == name;
+      allow delete: if isMe(resource.data.uid)
+        && getAfter(userDoc(request.auth.uid)).data.usernameLower != name;
+    }
+
+    match /users/{uid} {
+      function validUser(user) {
+        return user.keys().hasOnly(['username', 'usernameLower', 'avatar'])
+          && user.username is string
+          && user.username.size() > 0
+          && user.username.size() <= 20
+          && user.usernameLower is string
+          && (!('avatar' in user) || user.avatar is bytes)
+          // The username must be reserved by the same user.
+          && getAfter(usernameDoc(user.usernameLower)).data.uid == uid;
+      }
+
+      allow read: if signedIn();
+      allow create, update: if isMe(uid) && validUser(request.resource.data);
+
+      match /books/{bookId} {
+        function validMarks(marks) {
+          return marks.keys().hasOnly(['shelf', 'readlist', 'liked', 'rating'])
+            && marks.shelf is bool
+            && marks.readlist is bool
+            && marks.liked is bool
+            && marks.rating is int
+            && marks.rating >= 0
+            && marks.rating <= 5;
+        }
+
+        allow read: if signedIn();
+        allow create, update: if isMe(uid) && validMarks(request.resource.data);
+      }
+    }
+  }
+}

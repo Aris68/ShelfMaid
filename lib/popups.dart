@@ -51,19 +51,17 @@ class Popup extends StatelessWidget {
   }
 }
 
-/// Edit Username and Edit Password.
+/// Edit Username.
 class EditTextPopup extends StatefulWidget {
   const EditTextPopup({
     super.key,
     required this.title,
     required this.hint,
     required this.onSave,
-    this.hideText = false,
   });
 
   final String title;
   final String hint;
-  final bool hideText;
 
   /// Saves the new value. Returns an error message, or null if it was saved.
   final Future<String?> Function(String value) onSave;
@@ -101,7 +99,61 @@ class _EditTextPopupState extends State<EditTextPopup> {
     title: widget.title,
     action: 'Save Changes',
     onAction: _save,
-    field: BracketField(controller: _controller, hint: _hint, hideText: widget.hideText),
+    field: BracketField(controller: _controller, hint: _hint),
+  );
+}
+
+/// Edit Password, which also asks for the current password.
+class EditPasswordPopup extends StatefulWidget {
+  const EditPasswordPopup({super.key});
+
+  @override
+  State<EditPasswordPopup> createState() => _EditPasswordPopupState();
+}
+
+class _EditPasswordPopupState extends State<EditPasswordPopup> {
+  final _current = TextEditingController();
+  final _new = TextEditingController();
+  String _currentHint = 'Current password';
+  String _newHint = 'New password';
+
+  @override
+  void dispose() {
+    _current.dispose();
+    _new.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final password = _new.text.trim();
+    if (_current.text.trim().isEmpty || password.isEmpty) return;
+    if (password.length < 6) {
+      _new.clear();
+      setState(() => _newHint = 'At least 6 characters');
+      return;
+    }
+    final error = await AppDatabase.updatePassword(_current.text.trim(), password);
+    if (!mounted) return;
+    if (error == null) {
+      Navigator.pop(context);
+    } else {
+      _current.clear();
+      setState(() => _currentHint = error);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Popup(
+    title: 'Edit Password',
+    action: 'Save Changes',
+    onAction: _save,
+    field: Column(
+      children: [
+        BracketField(controller: _current, hint: _currentHint, hideText: true),
+        const SizedBox(height: 16),
+        BracketField(controller: _new, hint: _newHint, hideText: true),
+      ],
+    ),
   );
 }
 
@@ -136,16 +188,32 @@ class EditAvatarPopup extends StatefulWidget {
 
 class _EditAvatarPopupState extends State<EditAvatarPopup> {
   XFile? _image;
+  String _text = 'Choose image';
 
   Future<void> _choose() async {
-    final image = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 512);
-    if (image != null && mounted) setState(() => _image = image);
+    // Small enough to be saved in the database.
+    final image = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 384,
+      maxHeight: 384,
+      imageQuality: 80,
+    );
+    if (image == null || !mounted) return;
+    setState(() {
+      _image = image;
+      _text = 'Image chosen';
+    });
   }
 
   Future<void> _save() async {
     if (_image == null) return;
-    await AppDatabase.updateAvatar(await _image!.readAsBytes());
-    if (mounted) Navigator.pop(context);
+    final error = await AppDatabase.updateAvatar(await _image!.readAsBytes());
+    if (!mounted) return;
+    if (error == null) {
+      Navigator.pop(context);
+    } else {
+      setState(() => _text = error);
+    }
   }
 
   @override
@@ -153,6 +221,6 @@ class _EditAvatarPopupState extends State<EditAvatarPopup> {
     title: 'Edit Avatar',
     action: 'Save Changes',
     onAction: _save,
-    field: _ImageField(text: _image == null ? 'Choose image' : 'Image chosen', onTap: _choose),
+    field: _ImageField(text: _text, onTap: _choose),
   );
 }

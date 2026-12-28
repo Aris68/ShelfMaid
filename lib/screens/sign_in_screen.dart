@@ -20,6 +20,9 @@ class _SignInScreenState extends State<SignInScreen> {
   String _usernameHint = 'Username';
   String _passwordHint = 'Password';
 
+  // True while the database answers, so that a second tap does nothing.
+  bool _busy = false;
+
   @override
   void dispose() {
     _username.dispose();
@@ -28,20 +31,28 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 
   Future<void> _signIn() async {
-    final correct = await AppDatabase.signIn(_username.text.trim(), _password.text.trim());
+    if (_busy) return;
+    _busy = true;
+    final error = await AppDatabase.signIn(_username.text.trim(), _password.text.trim());
+    _busy = false;
     if (!mounted) return;
-    if (correct) {
+    if (error == null) {
       replaceAllScreens(context, const HomeScreen());
     } else {
       _password.clear();
-      setState(() => _passwordHint = 'Wrong username or password');
+      setState(() => _passwordHint = error);
     }
   }
 
   Future<void> _register() async {
     final username = _username.text.trim();
     final password = _password.text.trim();
-    if (username.isEmpty || password.isEmpty) return;
+    if (_busy || username.isEmpty || password.isEmpty) return;
+    if (password.length < 6) {
+      _password.clear();
+      setState(() => _passwordHint = 'At least 6 characters');
+      return;
+    }
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -53,13 +64,15 @@ class _SignInScreenState extends State<SignInScreen> {
     );
     if (confirmed != true) return;
 
-    final registered = await AppDatabase.register(username, password);
+    _busy = true;
+    final error = await AppDatabase.register(username, password);
+    _busy = false;
     if (!mounted) return;
-    if (registered) {
+    if (error == null) {
       replaceAllScreens(context, const HomeScreen());
     } else {
       _username.clear();
-      setState(() => _usernameHint = 'Username is taken');
+      setState(() => _usernameHint = error);
     }
   }
 

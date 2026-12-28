@@ -28,28 +28,16 @@ class SettingsScreen extends StatelessWidget {
             'Username',
             onTap: () => _showPopup(
               context,
-              EditTextPopup(
+              const EditTextPopup(
                 title: 'Edit Username',
                 hint: 'New username',
-                onSave: (value) async =>
-                    await AppDatabase.updateUsername(value) ? null : 'Username is taken',
+                onSave: AppDatabase.updateUsername,
               ),
             ),
           ),
           ArrowRow(
             'Password',
-            onTap: () => _showPopup(
-              context,
-              EditTextPopup(
-                title: 'Edit Password',
-                hint: 'New password',
-                hideText: true,
-                onSave: (value) async {
-                  await AppDatabase.updatePassword(value);
-                  return null;
-                },
-              ),
-            ),
+            onTap: () => _showPopup(context, const EditPasswordPopup()),
           ),
           ArrowRow('Avatar', onTap: () => _showPopup(context, const EditAvatarPopup())),
           const SizedBox(height: 4),

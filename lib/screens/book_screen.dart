@@ -18,6 +18,9 @@ class _BookScreenState extends State<BookScreen> {
   late final _synopsis = BookApi.synopsis(widget.book.id);
   BookMarks _marks = BookMarks();
 
+  // Until the saved marks arrive, a tap would replace them with empty ones.
+  bool _loaded = false;
+
   @override
   void initState() {
     super.initState();
@@ -26,11 +29,16 @@ class _BookScreenState extends State<BookScreen> {
 
   Future<void> _loadMarks() async {
     final marks = await AppDatabase.getMarks(widget.book.id);
-    if (mounted) setState(() => _marks = marks);
+    if (!mounted) return;
+    setState(() {
+      _marks = marks;
+      _loaded = true;
+    });
   }
 
   /// Changes the marks on the screen and in the database.
   void _change(VoidCallback change) {
+    if (!_loaded) return;
     setState(change);
     AppDatabase.saveMarks(widget.book.id, _marks);
   }
