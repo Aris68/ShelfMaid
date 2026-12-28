@@ -1,0 +1,54 @@
+name: iOS build
+
+# iOS apps can only be built on macOS. Start this from the Actions tab.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the Firebase config
+        run: |
+          plist=ios/Runner/GoogleService-Info.plist
+          if [ ! -f "$plist" ]; then
+            echo "::error::$plist is missing. Download it from the Firebase console."
+            exit 1
+          fi
+          id=$(/usr/libexec/PlistBuddy -c "Print :BUNDLE_ID" "$plist")
+          if [ "$id" != "io.github.aris68.shelfmaid" ]; then
+            echo "::error::$plist is for $id, not io.github.aris68.shelfmaid."
+            exit 1
+          fi
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          channel: stable
+
+      - run: flutter pub get
+
+      - name: Build for the iOS Simulator
+        run: |
+          flutter build ios --simulator --debug
+          mkdir -p dist
+          ditto -c -k --keepParent build/ios/iphonesimulator/Runner.app dist/ShelfMaid-simulator.zip
+
+      # Not signed: it must be signed with an Apple ID before a phone accepts it.
+      - name: Build for iPhone
+        run: |
+          flutter build ios --release --no-codesign
+          mkdir -p ipa/Payload
+          ditto build/ios/iphoneos/Runner.app ipa/Payload/Runner.app
+          ditto -c -k --keepParent ipa/Payload dist/ShelfMaid-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShelfMaid-iOS
+          path: dist/
+          if-no-files-found: error
