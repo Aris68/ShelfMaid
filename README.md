@@ -1,116 +1,34 @@
 # ShelfMaid
 
-Το ShelfMaid είναι μια εφαρμογή Android για όσους αγαπούν τα βιβλία. Με αυτήν μπορείτε να αναζητάτε βιβλία, να τα βαθμολογείτε, να τα οργανώνετε σε λίστες και να βλέπετε τα προφίλ άλλων χρηστών.
+An Android app for book lovers: search for books, rate them, organise them into lists and browse other users' profiles.
 
-## 1. Τι χρειάζεστε
+## Download
 
-- Κινητό ή tablet με **Android 7.0 ή νεότερο**
-- **Σύνδεση στο διαδίκτυο**, γιατί οι λογαριασμοί, οι λίστες και τα στοιχεία των βιβλίων φορτώνονται online
+**[Download the APK](https://github.com/Aris68/ShelfMaid/releases/latest/download/app-release.apk)** (about 50 MB)
 
-Δεν χρειάζεται καμία άλλη εγκατάσταση ή ρύθμιση. Η βάση δεδομένων βρίσκεται στο διαδίκτυο και είναι κοινή για όλους τους χρήστες.
+Requires Android 7.0 or newer and an internet connection.
 
-## 2. Εγκατάσταση
+## Install
 
-### Σε κινητό
+**On a phone:** open the link above, tap the downloaded file and choose **Install**. If asked, allow installs from unknown sources. Play Protect may show a warning because the app is not on Google Play; choose to continue.
 
-1. Ανοίξτε αυτόν τον σύνδεσμο από το κινητό σας για να κατεβάσετε την εφαρμογή (47 MB): **[Λήψη ShelfMaid.apk](https://github.com/Aris68/ShelfMaid/raw/be88633/ShelfMaid.apk)**
-2. Όταν ολοκληρωθεί η λήψη, πατήστε το αρχείο `ShelfMaid.apk` στις ειδοποιήσεις ή στον φάκελο «Λήψεις».
-3. Αν το κινητό ζητήσει άδεια για εγκατάσταση από άγνωστη πηγή, πατήστε **Ρυθμίσεις**, ενεργοποιήστε την άδεια και γυρίστε πίσω.
-4. Πατήστε **Εγκατάσταση**. Αν εμφανιστεί προειδοποίηση του Play Protect, επιλέξτε να συνεχίσετε την εγκατάσταση. Εμφανίζεται επειδή η εφαρμογή δεν διανέμεται από το Google Play.
-5. Πατήστε **Άνοιγμα** ή βρείτε το **ShelfMaid** στις εφαρμογές σας.
+**On an emulator:** start a virtual device in Android Studio and drag the APK onto its window.
 
-Τα μηνύματα μπορεί να διαφέρουν λίγο ανάλογα με το κινητό.
+If installation fails, uninstall any older version of ShelfMaid and try again. Your account and lists are stored online.
 
-### Σε υπολογιστή, με Android Emulator
+## Use
 
-1. Κατεβάστε το `ShelfMaid.apk` από τον παραπάνω σύνδεσμο.
-2. Ανοίξτε το Android Studio και ξεκινήστε μια εικονική συσκευή από το **Device Manager**.
-3. Σύρετε το `ShelfMaid.apk` μέσα στο παράθυρο του emulator και περιμένετε να εγκατασταθεί.
-4. Ανοίξτε το **ShelfMaid** από τη λίστα εφαρμογών.
+1. **Create an account:** enter a username and a password (at least 6 characters), then tap **Register** and **Create account**. No email is needed, so a forgotten password cannot be recovered.
+2. **Search:** tap the magnifying glass to find books by title or users by the start of their username.
+3. **Rate and save:** open a book to give it 1–5 stars or add it to a list: bookmark for **Shelf**, heart for **Likes**, clock for **Readlist**. Tap the icon again to remove it.
+4. **Profile:** see your lists, your three top-rated books and your level. Each book on your Shelf earns 10 XP, and every 100 XP is a new level, up to level 10.
+5. **Settings:** tap the settings icon on your profile to change your username, password or avatar, or to sign out.
 
-## 3. Χρήση
+Other users can see your username, avatar and lists.
 
-### Δημιουργία λογαριασμού
+## Technical details
 
-1. Γράψτε ένα όνομα χρήστη στο **Username** και έναν κωδικό στο **Password**. Ο κωδικός πρέπει να έχει τουλάχιστον 6 χαρακτήρες, π.χ. `maria` και `123456`. Δεν χρειάζεται email.
-2. Πατήστε **Register** και μετά **Create account**.
-
-Την επόμενη φορά η εφαρμογή σας θυμάται. Αν έχετε αποσυνδεθεί, γράψτε τα ίδια στοιχεία και πατήστε **Sign In**.
-
-> Μην ξεχάσετε τον κωδικό σας. Επειδή η εφαρμογή δεν ζητάει email, δεν υπάρχει τρόπος να τον ανακτήσετε. Μη χρησιμοποιήσετε κωδικό που έχετε και αλλού.
-
-### Βασικό μενού
-
-Στο κάτω μέρος της οθόνης υπάρχουν τρία εικονίδια:
-
-| Εικονίδιο | Τι ανοίγει |
-|---|---|
-| Σπίτι | Προτεινόμενα βιβλία |
-| Μεγεθυντικός φακός | Αναζήτηση |
-| Πρόσωπο | Το προφίλ σας |
-
-Το βέλος πάνω αριστερά σας γυρίζει στην προηγούμενη οθόνη.
-
-### Αναζήτηση
-
-1. Πατήστε τον φακό και μετά **Tap to search**.
-2. Γράψτε έναν τίτλο βιβλίου ή την αρχή του ονόματος ενός χρήστη και πατήστε το κουμπί αναζήτησης ή Enter στο πληκτρολόγιο.
-3. Πρώτα εμφανίζονται οι χρήστες που ταιριάζουν και από κάτω τα βιβλία. Πατήστε όποιο αποτέλεσμα θέλετε να ανοίξετε.
-
-### Βαθμολογία και λίστες
-
-Πατήστε ένα βιβλίο για να δείτε την περίληψή του. Στην ίδια οθόνη μπορείτε να πατήσετε:
-
-| Εικονίδιο | Τι κάνει |
-|---|---|
-| Αστέρια | Βαθμολογεί το βιβλίο από 1 έως 5 |
-| Σελιδοδείκτης | Το βάζει στο **Shelf**, το ράφι σας |
-| Καρδιά | Το βάζει στα **Likes**, τα αγαπημένα σας |
-| Ρολόι | Το βάζει στο **Readlist**, όσα θέλετε να διαβάσετε |
-
-Το εικονίδιο αλλάζει χρώμα όταν είναι ενεργό. Για να βγάλετε το βιβλίο από μια λίστα, πατήστε ξανά το εικονίδιό της. Όλα αποθηκεύονται αυτόματα.
-
-### Προφίλ
-
-Στο προφίλ σας βλέπετε:
-
-- το επίπεδο (**LVL**) και τους πόντους σας (**XP**): κάθε βιβλίο στο Shelf δίνει 10 πόντους και κάθε 100 πόντοι ανεβάζουν ένα επίπεδο, έως το 10
-- τα **Favorites**, δηλαδή τα τρία βιβλία με την υψηλότερη βαθμολογία σας
-- τις λίστες **Shelf**, **Readlist**, **Likes** και **Ratings**
-
-### Ρυθμίσεις
-
-Πατήστε το εικονίδιο ρυθμίσεων πάνω αριστερά στο προφίλ σας για να αλλάξετε το όνομα (**Username**), τον κωδικό (**Password**) ή τη φωτογραφία σας (**Avatar**), ή για να αποσυνδεθείτε (**Sign Out**). Για να αλλάξετε κωδικό χρειάζεται και ο τωρινός.
-
-Οι άλλοι χρήστες μπορούν να δουν το όνομα, τη φωτογραφία και τις λίστες σας.
-
-### Δοκιμή με δύο χρήστες
-
-Η αναζήτηση βρίσκει χρήστες από όλες τις συσκευές. Για να τη δοκιμάσετε με ένα μόνο κινητό:
-
-1. Δημιουργήστε έναν λογαριασμό και βάλτε μερικά βιβλία στο Shelf.
-2. Αποσυνδεθείτε και δημιουργήστε δεύτερο λογαριασμό.
-3. Αναζητήστε το όνομα του πρώτου χρήστη και ανοίξτε το προφίλ του.
-
-## 4. Αν κάτι δεν λειτουργεί
-
-- **«No connection» ή δεν εμφανίζονται βιβλία:** ελέγξτε τη σύνδεση στο διαδίκτυο και ανοίξτε ξανά την οθόνη.
-- **«Username is taken»:** το όνομα χρησιμοποιείται ήδη, διαλέξτε άλλο.
-- **Η εφαρμογή δεν εγκαθίσταται:** αν έχετε παλιότερη έκδοση του ShelfMaid, απεγκαταστήστε την και δοκιμάστε ξανά.
-
-Η απεγκατάσταση δεν διαγράφει τον λογαριασμό και τις λίστες σας. Εγκαταστήστε ξανά την εφαρμογή και συνδεθείτε με τα ίδια στοιχεία.
-
-## 5. Τεχνικές πληροφορίες
-
-| | |
-|---|---|
-| Ελάχιστη έκδοση (minSdk) | API 24, Android 7.0 |
-| Έκδοση-στόχος (targetSdk) | API 36, Android 16 |
-| Google APIs / Google Play services | Δεν απαιτούνται |
-| Δοκιμάστηκε σε | Android Emulator, API 37, x86_64, image με Google Play |
-| Αρχιτεκτονικές | arm64-v8a, armeabi-v7a, x86_64 |
-| Άδειες | Πρόσβαση στο διαδίκτυο |
-| Αποθήκευση | Cloud Firestore και Firebase Authentication (κανόνες πρόσβασης στο `firestore.rules`) |
-| Στοιχεία βιβλίων | Open Library API, χωρίς λογαριασμό ή κλειδί |
-| Ανάπτυξη | Flutter 3.50.4 |
-
+- Built with Flutter 3.50.4; targets API 36 (minimum API 24)
+- Firebase Authentication and Cloud Firestore for accounts and lists
+- Open Library API for book data
+- Tested on an Android Emulator (API 37, x86_64); Google Play services are not required
